@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import React, {useState} from 'react';
+function App (){
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={styles.container}>
+    <h1>{isLoggedIn ? 'Welcome back!' : 'Please log in'}</h1>
+    <button 
+    onClick={() => setIsLoggedIn(! isLoggedIn)}
+    style= {styles.button}>
+      {isLoggedIn ? 'Log Out' : "Log In"}
+    </button>
     </div>
   );
 }
+const styles = {
+  container: {
+    textAlign: 'center',
+    padding: '50px',
+    fontFamily: 'Arial'
+  },
+  button: {
+    padding: '10px 20px',
+    fontSize: '16px',
+    cursor: 'pointer',
+    marginTop: '20px'
+  }
+};
 
 export default App;
